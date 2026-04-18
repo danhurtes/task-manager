@@ -1,0 +1,61 @@
+### Base URL
+@baseUrl = http://localhost:8080/api/tasks
+
+### Create task
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Prepare report",
+  "description": "Monthly financial report"
+}
+
+### Create task (minimal, no description)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Fix login bug"
+}
+
+### Create task (validation error - title too short)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "ab"
+}
+
+### Get all tasks (page 0, size 10)
+GET {{baseUrl}}?page=0&size=10
+
+### Get tasks filtered by status
+GET {{baseUrl}}?page=0&size=10&status=NEW
+
+### Get task by id
+GET {{baseUrl}}/1
+
+### Get task by id (not found)
+GET {{baseUrl}}/9999
+
+### Update task status
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Update task status to DONE
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": "DONE"
+}
+
+### Delete task
+DELETE {{baseUrl}}/2
+
+### Delete task (not found)
+DELETE {{baseUrl}}/9999
